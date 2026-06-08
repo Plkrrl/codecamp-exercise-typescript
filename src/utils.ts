@@ -18,6 +18,9 @@ function formatValue(value: string | number | boolean): string {
   return String(value);
 }
 
+/**
+ * Finds an item by ID in an array of objects.
+ */
 function findById<T extends { id: string | number }>(
   items: T[], 
   id: string | number
@@ -25,4 +28,19 @@ function findById<T extends { id: string | number }>(
   return items.find((item: T): boolean => item.id === id) || null;
 }
 
-export { formatName, calculateAge, getGreeting, formatValue, findById };
+/**
+ * Generic API fetch wrapper with early return null checks.
+ */
+async function apiFetch<T>(url: string | null): Promise<T | null> {
+  if (!url) return null; // Early return for null check
+  
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return null;
+    return (await response.json()) as T;
+  } catch (error) {
+    return null;
+  }
+}
+
+export { formatName, calculateAge, getGreeting, formatValue, findById, apiFetch };
