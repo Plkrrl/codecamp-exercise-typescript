@@ -1,4 +1,6 @@
-export interface DataUser {
+import { User } from "./types";
+
+export interface DataUser extends Partial<User> {
   id: number;
   name: string;
   email: string;
@@ -25,14 +27,15 @@ function findUser(users: readonly DataUser[], id: number): DataUser | undefined 
 }
 
 interface DepartmentCount {
-  [departmentName: string]: number;
+  [key: string]: number;
 }
 
 function countByDepartment(users: readonly DataUser[]): DepartmentCount {
+  const initialValue: DepartmentCount = {};
   return users.reduce<DepartmentCount>((acc, user) => {
     acc[user.department] = (acc[user.department] || 0) + 1;
     return acc;
-  }, {} as DepartmentCount);
+  }, initialValue);
 }
 
 export { users, getUserNames, getEngineers, findUser, countByDepartment };
